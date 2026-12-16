@@ -66,6 +66,7 @@ class NoiseModel:
                     casing["mixed"] += 1
 
             for raw, norm in note:
+                norm = norm.lower()  # compare case-insensitively: "TBC" vs "tbc" is casing, not an abbreviation
                 if not _is_learnable(norm):
                     continue
                 seen[norm] += 1
@@ -158,4 +159,4 @@ def note_messiness(note: list[tuple[str, str]]) -> float:
     toks = [(r, n) for r, n in note if not n.startswith("<")]
     if not toks:
         return 0.0
-    return sum(r.lower() != n for r, n in toks) / len(toks)
+    return sum(r.lower() != n.lower() for r, n in toks) / len(toks)
