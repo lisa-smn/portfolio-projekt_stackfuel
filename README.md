@@ -1,6 +1,6 @@
 # MaintExtract: Rules, ML or AI Agent?
 
-**How well can structured information be extracted from messy maintenance notes written by technicians, and when is an AI agent worth it compared to classical models?**
+**From which level of messiness does an AI agent outperform a trained NER model at extracting entities from technicians' maintenance notes, and can text normalisation close that gap?**
 
 Data science portfolio project, created as part of the Data Scientist training program at StackFuel (2026).
 
@@ -12,12 +12,24 @@ In many organisations, critical information is created where there is the least 
 
 AI agents built on large language models promise to perform exactly this translation without any training. This project puts that promise to a sober test: what can they do compared to classical approaches, where do they fail, and what does it cost?
 
-## Research Questions
+## Research Question
 
-1. How accurately do a rule-based approach, a trained ML model and an AI agent extract entities from maintenance notes?
-2. How strongly does quality depend on how "messy" a text is (abbreviations, typos, length)?
-3. Does a preceding text normalisation step improve the results?
-4. How do accuracy and cost per text relate, and when is which approach worth it?
+> From which messiness score (share of abbreviated or misspelled tokens) does an AI agent outperform a trained NER model at extracting the five MaintIE entity classes, and can a preceding text normalisation step compensate for this difference?
+
+**Sub-questions**
+
+1. How does the F1 score of the three approaches (rule-based, trained NER model, AI agent) change as the messiness score increases?
+2. Which entity classes (PhysicalObject, Activity, State, Process, Property) lose the most performance as messiness increases?
+3. How do accuracy and cost per 1,000 notes compare across the approaches?
+
+**Variables**
+
+| Variable | Source |
+| --- | --- |
+| Entity class (5 top-level classes) | MaintIE gold labels |
+| F1 score per class and approach | Evaluation against MaintIE gold labels |
+| Messiness score per note | Noise model learned from MaintNorm raw/normalised pairs |
+| Cost per 1,000 notes | Token usage of the AI agent × published API price (assumption, documented) |
 
 ## Data
 
