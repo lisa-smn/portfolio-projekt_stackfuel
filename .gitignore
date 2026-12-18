@@ -12,3 +12,4 @@ wheels/
 data/
 .env
 .DS_Store
+results/agent_cache/

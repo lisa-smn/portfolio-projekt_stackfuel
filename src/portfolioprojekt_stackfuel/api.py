@@ -8,6 +8,7 @@ POST /extract  {"text": "repl a/c u/s", "approach": "agent" | "crf"}
 from __future__ import annotations
 
 import json
+import re
 import time
 from contextlib import asynccontextmanager
 from pathlib import Path
@@ -71,6 +72,14 @@ class ExtractResponse(BaseModel):
     seconds: float
 
 
+def tokenize(text: str) -> list[str]:
+    """Split on whitespace and drop punctuation ("cabin," -> "cabin").
+
+    Slashes and hyphens stay inside a token, so abbreviations like "a/c" or "u/s" survive.
+    """
+    return re.findall(r"[^\s,;:()!?]+(?<!\.)", text)
+
+
 def _entities(tokens: list[str], spans: set) -> list[FoundEntity]:
     return [FoundEntity(text=" ".join(tokens[s:e]), type=t) for s, e, t in sorted(spans)]
 
@@ -83,7 +92,7 @@ def health() -> dict:
 @app.post("/extract", response_model=ExtractResponse)
 async def extract(req: ExtractRequest) -> ExtractResponse:
     t0 = time.perf_counter()
-    tokens = req.text.split()
+    tokens = tokenize(req.text)
     if req.approach == "crf":
         record = state["normaliser"].apply({"text": req.text, "tokens": tokens, "entities": []})
         spans = state["crf"].predict([record])[0]

@@ -49,8 +49,8 @@ The project follows the CRISP-DM process:
    - **Trained ML model:** conditional random field (sklearn-crfsuite) trained on 6,993 MaintIE silver notes (overlap with the gold set removed)
    - **AI agent:** Pydantic AI with Claude Haiku 5.5, typed output and 8 fixed few-shot examples from the training data. An evidence gate discards every entity whose text does not occur verbatim in the note and counts it as unsupported.
 4. **Evaluation:** strict entity-level precision, recall and F1 per class, bootstrap confidence intervals, analysis by messiness level, a fair comparison without nested entities, error analysis, cost per 1,000 notes.
-5. **Outcome:** a recommendation on when to use which approach.
-6. **Demo (optional):** an n8n workflow that receives a new note, calls the best model and stores the structured result.
+5. **Normalisation experiment:** a dictionary normaliser learned from MaintNorm rewrites noisy notes before rules and CRF see them. Two versions keep the test honest: one learned from the same data as the noise (upper bound) and one learned from other MaintNorm notes (independent).
+6. **Deployment:** a small FastAPI service exposes the agent and the normalised CRF; an n8n workflow uses it to turn a submitted note into a structured row in a data table.
 
 ## Tech Stack
 
@@ -59,7 +59,7 @@ The project follows the CRISP-DM process:
 - **pandas, sklearn-crfsuite:** data preparation and classical model
 - **Pydantic AI, Claude Haiku 5.5:** AI agent with typed output
 - **matplotlib:** visualisation
-- **n8n:** optional practical demo
+- **FastAPI, n8n (Docker):** API and workflow demo
 
 ## Project Structure
 
@@ -69,50 +69,86 @@ The project follows the CRISP-DM process:
 │   ├── 01_eda.ipynb             # messiness of real maintenance notes
 │   ├── 02_noise_model.ipynb     # noise model and five messiness levels
 │   ├── 03_baselines.ipynb       # rule-based and CRF
-│   └── 04_agent.ipynb           # AI agent, comparison, error analysis
+│   ├── 04_agent.ipynb           # AI agent, comparison, error analysis
+│   └── 05_normalisation.ipynb   # does normalisation close the gap?
 ├── src/portfolioprojekt_stackfuel/
 │   ├── noise.py                 # noise model learned from MaintNorm
 │   ├── baselines.py             # rule-based extractor and CRF
 │   ├── agent.py                 # AI agent with Pydantic AI
+│   ├── normalise.py             # dictionary normaliser learned from MaintNorm
+│   ├── api.py                   # FastAPI service used by n8n
 │   └── evaluate.py              # metrics and bootstrap
 ├── results/                     # metrics as CSV, charts
+├── n8n/                         # workflow export, docker-compose, screenshots
 └── README.md
 ```
 
 ## Results
 
-![Entity extraction F1 vs. messiness](results/f1_vs_messiness.png)
+![Does normalisation close the gap?](results/f1_normalisation.png)
 
-**The AI agent is the only approach whose accuracy does not fall as notes get messier.** From clean to extreme messiness it loses 0.018 F1, the CRF loses 0.108 and the rule-based baseline 0.184.
+**Short answer:** the AI agent is far more robust to messy notes than a trained CRF, but a simple dictionary normalisation in front of the CRF closes almost the entire gap.
 
-| Messiness | Rule-based | CRF | AI agent [95% CI] |
-| --- | --- | --- | --- |
-| clean (0.00) | 0.812 | 0.805 | 0.820 [0.809–0.830] |
-| half (0.12) | 0.741 | 0.752 | 0.807 [0.795–0.817] |
-| realistic (0.23) | 0.676 | 0.715 | 0.807 [0.796–0.818] |
-| high (0.26) | 0.647 | 0.701 | 0.801 [0.790–0.812] |
-| extreme (0.29) | 0.628 | 0.697 | 0.802 [0.791–0.812] |
+| Approach | clean | half | realistic | high | extreme |
+| --- | --- | --- | --- | --- | --- |
+| Rule-based | 0.812 | 0.741 | 0.676 | 0.647 | 0.628 |
+| CRF | 0.805 | 0.752 | 0.715 | 0.701 | 0.697 |
+| CRF + normalisation (independent) | 0.797 | 0.798 | 0.797 | 0.790 | 0.792 |
+| AI agent | **0.820** | **0.807** | **0.807** | **0.801** | **0.802** |
+| AI agent without nested entities (fair) | 0.775 | 0.763 | 0.763 | 0.758 | 0.759 |
 
-*Micro F1 on 1,076 MaintIE gold notes per level, strict entity matching, 95% bootstrap confidence intervals.*
+*Micro F1 on 1,076 MaintIE gold notes per messiness level (share of abbreviated or misspelled tokens: 0, 0.12, 0.23, 0.26, 0.29), strict entity matching. 95% bootstrap confidence intervals in the notebooks.*
 
 **Key findings**
 
-- **Crossover:** on clean text all three approaches are tied. From the first noisy level (messiness 0.12) on, the agent is ahead and the confidence intervals no longer overlap.
-- **Fair comparison:** about half of the lead comes from nested entities (e.g. *air filters* and *filters*), which flat sequence tagging cannot output. Without them the agent still scores 0.763 [0.751–0.774] at realistic messiness versus 0.715 [0.700–0.730] for the CRF.
-- **Classes:** the agent is far better at Activity (0.947 vs. 0.822) and State (0.842 vs. 0.703), but much worse at Property (0.529 vs. 0.896). Error analysis shows the cause is not language understanding but dataset-specific annotation conventions, e.g. the noun *crack* is labelled Property while the adjective *cracked* is State. The CRF learns such rules from 7,000 examples; the agent only sees 8.
+- **Robustness:** from clean to extreme messiness the agent loses 0.018 F1, the CRF 0.108 and the rule-based baseline 0.184.
+- **Crossover:** on clean text all approaches are tied. From the first noisy level on, the agent is ahead of the plain CRF with non-overlapping confidence intervals.
+- **Normalisation closes the gap:** with a dictionary normaliser learned from other MaintNorm notes, the CRF stays at about 0.79–0.80 on every level. At realistic messiness it reaches 0.797 [0.784–0.809] versus 0.807 [0.796–0.818] for the agent; the difference is not significant.
+- **Fair comparison:** about half of the agent's lead comes from nested entities (e.g. *air filters* and *filters*), which flat sequence tagging cannot output. Without them, the normalised CRF is better than the agent on every level (0.797 vs. 0.763 at realistic messiness).
+- **Classes:** the agent is strongest for Activity (0.947) and State (0.842), but weak for Property (0.529 vs. 0.928 for the normalised CRF). Error analysis shows the cause is dataset-specific labelling conventions (the noun *crack* is Property, the adjective *cracked* is State), not language understanding.
 - **Evidence:** only 8–12 extracted quotes per level did not occur in the note. The agent almost never invents text.
-- **Cost:** about 0.22 USD per 1,000 notes (Claude Haiku 5.5, December 2026 prices). The full experiment cost about 1.20 USD.
+- **Cost:** about 0.22 USD per 1,000 notes for the agent (Claude Haiku 5.5, December 2026 prices). Rules and CRF are practically free at inference time.
 
-**Recommendation:** for messy, real-world notes an LLM agent with typed output and an evidence check is the more accurate choice at very low cost. Where a dataset has strict labelling conventions and enough labelled data, a trained model remains competitive for those classes, and a combination of both is worth testing.
+**Recommendation**
 
-Details, error analysis and limitations: [`notebooks/04_agent.ipynb`](notebooks/04_agent.ipynb).
+| Situation | Recommended approach |
+| --- | --- |
+| Labelled training data and a normalisation dictionary exist | Normaliser + CRF: as accurate, free, runs locally, no data leaves the company |
+| No labelled data or no dictionary, many unknown abbreviations | AI agent with typed output and evidence check |
+| Nested entities are needed | AI agent |
 
-**Still open:** sub-question on whether text normalisation (MaintNorm) closes the gap for the CRF.
+Details: [`notebooks/04_agent.ipynb`](notebooks/04_agent.ipynb) and [`notebooks/05_normalisation.ipynb`](notebooks/05_normalisation.ipynb).
+
+## Demo: n8n workflow
+
+A technician submits a note in a web form; n8n sends it to the MaintExtract API, stores the structured result in a data table and shows it on a confirmation page. Notes where nothing was found, or where the agent quoted text that is not in the note, are flagged with `needs_review`.
+
+![n8n workflow](n8n/workflow.png)
+
+| AI agent | Normaliser + CRF |
+| --- | --- |
+| ![Agent result](n8n/form_agent.png) | ![CRF result](n8n/form_crf.png) |
+
+The same note, `a/c u/s in cabin, chk compressor`, shows both approaches in practice: the normaliser expands *a/c* and *u/s* correctly, but does not know *chk* (check), so the CRF labels it as a PhysicalObject. The agent recognises it as an Activity.
+
+![Data table with results](n8n/data_table.png)
+
+**Run it locally**
+
+```bash
+uv sync
+echo "ANTHROPIC_API_KEY=..." > .env                                  # only needed for the agent
+uv run uvicorn portfolioprojekt_stackfuel.api:app --port 8000        # terminal 1
+docker compose -f n8n/docker-compose.yml up -d                       # terminal 2, then open http://localhost:5678
+```
+
+In n8n, create a data table `maintenance_notes` (columns: note, approach, processed_text, entities, needs_review, cost_usd) and import [`n8n/maintextract_workflow.json`](n8n/maintextract_workflow.json). The API documentation is available at http://localhost:8000/docs. The data folders `data/maintie` and `data/maintnorm` must contain the two public datasets.
 
 ## Limitations
 
 - The data comes from a single industry (mining maintenance) and is in English. Transfer to other industries or languages is not tested.
-- The messiness levels are created with a noise model learned from MaintNorm, not taken from naturally messy gold notes.
+- The messiness levels are created with a noise model learned from MaintNorm, not taken from naturally messy gold notes. Real notes contain variants that no dictionary knows, so the normaliser's benefit is likely overestimated and the agent's advantage underestimated.
+- The normaliser is a context-free dictionary (one meaning per spelling); the independent version still comes from the same domain and companies.
 - The AI agent's results depend on the model (Claude Haiku 5.5), the prompt and the few-shot examples; only one version of each was tested. The prompt contains typical abbreviations and class examples, which the baselines do not get. The prompt was not tuned on test errors.
 - API prices are a documented assumption as of December 2026.
 

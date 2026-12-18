@@ -1,0 +1,270 @@
+{
+  "name": "MaintExtract - Note intake",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "Wartungsnotiz erfassen",
+        "formDescription": "Freitext-Notiz eines Technikers, wird automatisch strukturiert\n",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Notiz",
+              "fieldType": "textarea",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Methode",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "agent"
+                  },
+                  {
+                    "option": "crf"
+                  }
+                ]
+              },
+              "requiredField": true
+            }
+          ]
+        },
+        "responseMode": "lastNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.8,
+      "position": [
+        0,
+        0
+      ],
+      "id": "371302ba-fba3-41eb-b20e-5b1f814b114a",
+      "name": "On form submission",
+      "webhookId": "eab31509-9e20-4b97-9baa-14b217517ea4"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:8000/extract",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "text",
+              "value": "={{ $json.Notiz }}"
+            },
+            {
+              "name": "approach",
+              "value": "={{ $json.Methode }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        224,
+        0
+      ],
+      "id": "3892ea24-fa6c-4d09-a509-3ff09e692f2e",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "1f602159-42ad-4314-9523-c4e50921737a",
+              "name": "entities_text",
+              "value": "={{ $json.entities.map(e => e.text + ' (' + e.type + ')').join(', ') }}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        448,
+        0
+      ],
+      "id": "9417b7b9-8e9b-4bfe-9292-a3a2d2567fb3",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "dataTableId": {
+          "__rl": true,
+          "value": "vkTXVypLAj7rNHvp",
+          "mode": "list",
+          "cachedResultName": "maintenance_notes",
+          "cachedResultUrl": "/projects/LI6NoTFlS8mZsNxQ/datatables/vkTXVypLAj7rNHvp"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "needs_review": "={{ $json.needs_review }}",
+            "note": "={{ $json.input_text }}",
+            "approach": "={{ $json.approach }}",
+            "processed_text": "={{ $json.processed_text }}",
+            "entities": "={{ $json.entities_text }}",
+            "cost_usd": "={{ $json.cost_usd }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "note",
+              "displayName": "note",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "approach",
+              "displayName": "approach",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "processed_text",
+              "displayName": "processed_text",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "entities",
+              "displayName": "entities",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "needs_review",
+              "displayName": "needs_review",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "boolean",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "cost_usd",
+              "displayName": "cost_usd",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        672,
+        0
+      ],
+      "id": "cfaf1778-6278-443a-8d41-dd406d40fec0",
+      "name": "Insert row"
+    },
+    {
+      "parameters": {
+        "operation": "completion",
+        "completionTitle": "Notiz erfasst",
+        "completionMessage": "=Gefunden: {{ $('Edit Fields').item.json.entities_text }}\nNormalisiert: {{ $('Edit Fields').item.json.processed_text }}\nPrüfen nötig: {{ $('Edit Fields').item.json.needs_review }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 2.6,
+      "position": [
+        896,
+        0
+      ],
+      "id": "1b7f296e-9a72-4fc2-a6bb-f082211468e6",
+      "name": "Form",
+      "webhookId": "77c2ff7b-ec5c-4930-a39c-f9fecf0f1a58"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Insert row",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Insert row": {
+      "main": [
+        [
+          {
+            "node": "Form",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "8c6f3741-76a5-4fbb-9be9-7c70a203ce8f",
+  "meta": {
+    "instanceId": "d5fc3dc2f0ce8dd7c98603b2373a87742f2e30fa6f68c2e15238958d7c2d8cde"
+  },
+  "nodeGroups": [],
+  "id": "DQvLlu9Q0D9maHLb",
+  "tags": []
+}
