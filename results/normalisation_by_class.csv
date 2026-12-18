@@ -1,0 +1,201 @@
+approach,level,class,f1
+Rule-based,clean,PhysicalObject,0.7773167358229599
+Rule-based,clean,Activity,0.8878807517822424
+Rule-based,clean,State,0.7812840043525571
+Rule-based,clean,Process,0.9399293286219081
+Rule-based,clean,Property,0.8148148148148148
+CRF,clean,PhysicalObject,0.7389813907933399
+CRF,clean,Activity,0.9323797139141743
+CRF,clean,State,0.83710407239819
+CRF,clean,Process,0.9351535836177475
+CRF,clean,Property,0.9275362318840579
+Rule-based + norm. (same source),clean,PhysicalObject,0.7718232044198896
+Rule-based + norm. (same source),clean,Activity,0.88860103626943
+Rule-based + norm. (same source),clean,State,0.7812840043525571
+Rule-based + norm. (same source),clean,Process,0.9399293286219081
+Rule-based + norm. (same source),clean,Property,0.8148148148148148
+CRF + norm. (same source),clean,PhysicalObject,0.7380019588638591
+CRF + norm. (same source),clean,Activity,0.9323797139141743
+CRF + norm. (same source),clean,State,0.839954597048808
+CRF + norm. (same source),clean,Process,0.9351535836177475
+CRF + norm. (same source),clean,Property,0.9275362318840579
+Rule-based + norm. (independent),clean,PhysicalObject,0.7535135135135136
+Rule-based + norm. (independent),clean,Activity,0.88860103626943
+Rule-based + norm. (independent),clean,State,0.7821350762527233
+Rule-based + norm. (independent),clean,Process,0.9399293286219081
+Rule-based + norm. (independent),clean,Property,0.8148148148148148
+CRF + norm. (independent),clean,PhysicalObject,0.7262220081868528
+CRF + norm. (independent),clean,Activity,0.9323797139141743
+CRF + norm. (independent),clean,State,0.839954597048808
+CRF + norm. (independent),clean,Process,0.9351535836177475
+CRF + norm. (independent),clean,Property,0.9275362318840579
+AI agent,clean,PhysicalObject,0.7744077927828203
+AI agent,clean,Activity,0.9566343042071198
+AI agent,clean,State,0.8567870485678706
+AI agent,clean,Process,0.8562691131498471
+AI agent,clean,Property,0.4848484848484848
+AI agent (no nested),clean,PhysicalObject,0.7029053420805998
+AI agent (no nested),clean,Activity,0.9552819183408943
+AI agent (no nested),clean,State,0.8305732484076433
+AI agent (no nested),clean,Process,0.8562691131498471
+AI agent (no nested),clean,Property,0.4848484848484848
+Rule-based,half,PhysicalObject,0.7170576310454676
+Rule-based,half,Activity,0.7852586817859675
+Rule-based,half,State,0.6945412311265969
+Rule-based,half,Process,0.9323843416370107
+Rule-based,half,Property,0.7948717948717948
+CRF,half,PhysicalObject,0.6960760419205461
+CRF,half,Activity,0.8669882839421089
+CRF,half,State,0.7564259485924113
+CRF,half,Process,0.9183673469387755
+CRF,half,Property,0.8955223880597014
+Rule-based + norm. (same source),half,PhysicalObject,0.7748893805309734
+Rule-based + norm. (same source),half,Activity,0.8880258899676375
+Rule-based + norm. (same source),half,State,0.7778981581798482
+Rule-based + norm. (same source),half,Process,0.9399293286219081
+Rule-based + norm. (same source),half,Property,0.8250000000000001
+CRF + norm. (same source),half,PhysicalObject,0.7373836354728075
+CRF + norm. (same source),half,Activity,0.9317738791423001
+CRF + norm. (same source),half,State,0.83710407239819
+CRF + norm. (same source),half,Process,0.9351535836177475
+CRF + norm. (same source),half,Property,0.9275362318840579
+Rule-based + norm. (independent),half,PhysicalObject,0.7572815533980582
+Rule-based + norm. (independent),half,Activity,0.8806262230919766
+Rule-based + norm. (independent),half,State,0.7782608695652173
+Rule-based + norm. (independent),half,Process,0.9323843416370107
+Rule-based + norm. (independent),half,Property,0.810126582278481
+CRF + norm. (independent),half,PhysicalObject,0.7294002925402243
+CRF + norm. (independent),half,Activity,0.9289902280130292
+CRF + norm. (independent),half,State,0.836734693877551
+CRF + norm. (independent),half,Process,0.9315068493150684
+CRF + norm. (independent),half,Property,0.9117647058823529
+AI agent,half,PhysicalObject,0.755456570155902
+AI agent,half,Activity,0.9553975436328377
+AI agent,half,State,0.8442211055276382
+AI agent,half,Process,0.8424242424242424
+AI agent,half,Property,0.5
+AI agent (no nested),half,PhysicalObject,0.6851764705882354
+AI agent (no nested),half,Activity,0.9540453074433657
+AI agent (no nested),half,State,0.8174807197943444
+AI agent (no nested),half,Process,0.8424242424242424
+AI agent (no nested),half,Property,0.5
+Rule-based,realistic,PhysicalObject,0.6618137700940249
+Rule-based,realistic,Activity,0.6697674418604651
+Rule-based,realistic,State,0.6458583433373349
+Rule-based,realistic,Process,0.9247311827956989
+Rule-based,realistic,Property,0.8378378378378378
+CRF,realistic,PhysicalObject,0.6648832684824902
+CRF,realistic,Activity,0.8224163027656477
+CRF,realistic,State,0.7033792240300375
+CRF,realistic,Process,0.9172413793103449
+CRF,realistic,Property,0.8955223880597014
+Rule-based + norm. (same source),realistic,PhysicalObject,0.7751937984496122
+Rule-based + norm. (same source),realistic,Activity,0.88860103626943
+Rule-based + norm. (same source),realistic,State,0.7732181425485962
+Rule-based + norm. (same source),realistic,Process,0.9366197183098591
+Rule-based + norm. (same source),realistic,Property,0.8148148148148148
+CRF + norm. (same source),realistic,PhysicalObject,0.7366356056890633
+CRF + norm. (same source),realistic,Activity,0.9299610894941635
+CRF + norm. (same source),realistic,State,0.8338983050847458
+CRF + norm. (same source),realistic,Process,0.9315068493150684
+CRF + norm. (same source),realistic,Property,0.9275362318840579
+Rule-based + norm. (independent),realistic,PhysicalObject,0.7601351351351352
+Rule-based + norm. (independent),realistic,Activity,0.8782722513089005
+Rule-based + norm. (independent),realistic,State,0.7647058823529411
+Rule-based + norm. (independent),realistic,Process,0.9285714285714287
+Rule-based + norm. (independent),realistic,Property,0.7951807228915663
+CRF + norm. (independent),realistic,PhysicalObject,0.7295504789977892
+CRF + norm. (independent),realistic,Activity,0.9283854166666666
+CRF + norm. (independent),realistic,State,0.8240635641316685
+CRF + norm. (independent),realistic,Process,0.9347079037800687
+CRF + norm. (independent),realistic,Property,0.9275362318840579
+AI agent,realistic,PhysicalObject,0.7552761562640323
+AI agent,realistic,Activity,0.9470967741935483
+AI agent,realistic,State,0.8422360248447205
+AI agent,realistic,Process,0.8633540372670808
+AI agent,realistic,Property,0.5289256198347106
+AI agent (no nested),realistic,PhysicalObject,0.6850094876660342
+AI agent (no nested),realistic,Activity,0.9457364341085271
+AI agent (no nested),realistic,State,0.8142493638676844
+AI agent (no nested),realistic,Process,0.8633540372670808
+AI agent (no nested),realistic,Property,0.5289256198347106
+Rule-based,high,PhysicalObject,0.6351851851851853
+Rule-based,high,Activity,0.6210780370072405
+Rule-based,high,State,0.6174334140435835
+Rule-based,high,Process,0.9318996415770608
+Rule-based,high,Property,0.8157894736842105
+CRF,high,PhysicalObject,0.6519310177313578
+CRF,high,Activity,0.7949291573452648
+CRF,high,State,0.7061790668348045
+CRF,high,Process,0.8993288590604027
+CRF,high,Property,0.923076923076923
+Rule-based + norm. (same source),high,PhysicalObject,0.7750692520775625
+Rule-based + norm. (same source),high,Activity,0.8887451487710221
+Rule-based + norm. (same source),high,State,0.7664155005382131
+Rule-based + norm. (same source),high,Process,0.9366197183098591
+Rule-based + norm. (same source),high,Property,0.8148148148148148
+CRF + norm. (same source),high,PhysicalObject,0.7371260421775381
+CRF + norm. (same source),high,Activity,0.9298701298701297
+CRF + norm. (same source),high,State,0.8260381593714926
+CRF + norm. (same source),high,Process,0.9351535836177475
+CRF + norm. (same source),high,Property,0.9275362318840579
+Rule-based + norm. (independent),high,PhysicalObject,0.7524808619223136
+Rule-based + norm. (independent),high,Activity,0.8708827404479578
+Rule-based + norm. (independent),high,State,0.7502726281352236
+Rule-based + norm. (independent),high,Process,0.9357142857142857
+Rule-based + norm. (independent),high,Property,0.7951807228915663
+CRF + norm. (independent),high,PhysicalObject,0.722796651895618
+CRF + norm. (independent),high,Activity,0.9204470742932281
+CRF + norm. (independent),high,State,0.8153153153153153
+CRF + norm. (independent),high,Process,0.9319727891156463
+CRF + norm. (independent),high,Property,0.9411764705882354
+AI agent,high,PhysicalObject,0.7514137073060394
+AI agent,high,Activity,0.9403372243839171
+AI agent,high,State,0.8386277001270649
+AI agent,high,Process,0.8318042813455657
+AI agent,high,Property,0.5333333333333334
+AI agent (no nested),high,PhysicalObject,0.6816336278958681
+AI agent (no nested),high,Activity,0.938961038961039
+AI agent (no nested),high,State,0.8129870129870129
+AI agent (no nested),high,Process,0.8318042813455657
+AI agent (no nested),high,Property,0.5333333333333334
+Rule-based,extreme,PhysicalObject,0.6215962441314553
+Rule-based,extreme,Activity,0.5620805369127517
+Rule-based,extreme,State,0.6344993968636912
+Rule-based,extreme,Process,0.9124087591240876
+Rule-based,extreme,Property,0.8611111111111112
+CRF,extreme,PhysicalObject,0.6503308012741975
+CRF,extreme,Activity,0.7837226827430294
+CRF,extreme,State,0.7041198501872659
+CRF,extreme,Process,0.89419795221843
+CRF,extreme,Property,0.923076923076923
+Rule-based + norm. (same source),extreme,PhysicalObject,0.7706829539144919
+Rule-based + norm. (same source),extreme,Activity,0.8864516129032258
+Rule-based + norm. (same source),extreme,State,0.7720430107526881
+Rule-based + norm. (same source),extreme,Process,0.9366197183098591
+Rule-based + norm. (same source),extreme,Property,0.8250000000000001
+CRF + norm. (same source),extreme,PhysicalObject,0.7343327598918654
+CRF + norm. (same source),extreme,Activity,0.9287564766839379
+CRF + norm. (same source),extreme,State,0.8323959505061868
+CRF + norm. (same source),extreme,Process,0.9351535836177475
+CRF + norm. (same source),extreme,Property,0.9411764705882354
+Rule-based + norm. (independent),extreme,PhysicalObject,0.7524134014764337
+Rule-based + norm. (independent),extreme,Activity,0.8630319148936171
+Rule-based + norm. (independent),extreme,State,0.763873775843308
+Rule-based + norm. (independent),extreme,Process,0.924187725631769
+Rule-based + norm. (independent),extreme,Property,0.8048780487804879
+CRF + norm. (independent),extreme,PhysicalObject,0.726734139718588
+CRF + norm. (independent),extreme,Activity,0.9190256747860434
+CRF + norm. (independent),extreme,State,0.8166479190101237
+CRF + norm. (independent),extreme,Process,0.9283276450511946
+CRF + norm. (independent),extreme,Property,0.9411764705882354
+AI agent,extreme,PhysicalObject,0.7483548899478104
+AI agent,extreme,Activity,0.945125887669464
+AI agent,extreme,State,0.8333333333333334
+AI agent,extreme,Process,0.85
+AI agent,extreme,Property,0.5714285714285715
+AI agent (no nested),extreme,PhysicalObject,0.6794350011970314
+AI agent (no nested),extreme,Activity,0.9437621202327084
+AI agent (no nested),extreme,State,0.8081321473951716
+AI agent (no nested),extreme,Process,0.85
+AI agent (no nested),extreme,Property,0.5714285714285715

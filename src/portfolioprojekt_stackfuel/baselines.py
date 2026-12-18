@@ -134,4 +134,5 @@ class CRFExtractor:
 
     def predict(self, records: list[dict]) -> list[set]:
         X = [sent_features(r["tokens"]) for r in records]
-        return [from_bio(tags) for tags in self.model.predict(X)]
+        # list(): for a single note the CRF may return a numpy array instead of a list
+        return [from_bio(list(tags)) for tags in self.model.predict(X)]
