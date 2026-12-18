@@ -1,0 +1,26 @@
+approach,level,class,f1,support
+AI agent,clean,PhysicalObject,0.7744077927828203,1994
+AI agent,clean,Activity,0.9566343042071198,784
+AI agent,clean,State,0.8567870485678706,438
+AI agent,clean,Process,0.8562691131498471,146
+AI agent,clean,Property,0.4848484848484848,35
+AI agent,half,PhysicalObject,0.755456570155902,1994
+AI agent,half,Activity,0.9553975436328377,784
+AI agent,half,State,0.8442211055276382,438
+AI agent,half,Process,0.8424242424242424,146
+AI agent,half,Property,0.5,35
+AI agent,realistic,PhysicalObject,0.7552761562640323,1994
+AI agent,realistic,Activity,0.9470967741935483,784
+AI agent,realistic,State,0.8422360248447205,438
+AI agent,realistic,Process,0.8633540372670808,146
+AI agent,realistic,Property,0.5289256198347106,35
+AI agent,high,PhysicalObject,0.7514137073060394,1994
+AI agent,high,Activity,0.9403372243839171,784
+AI agent,high,State,0.8386277001270649,438
+AI agent,high,Process,0.8318042813455657,146
+AI agent,high,Property,0.5333333333333334,35
+AI agent,extreme,PhysicalObject,0.7483548899478104,1994
+AI agent,extreme,Activity,0.945125887669464,784
+AI agent,extreme,State,0.8333333333333334,438
+AI agent,extreme,Process,0.85,146
+AI agent,extreme,Property,0.5714285714285715,35
